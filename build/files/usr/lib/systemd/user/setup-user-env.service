@@ -1,0 +1,11 @@
+[Unit]
+Description=One-time user environment setup (Rootless Docker)
+ConditionPathExists=!%h/.local/state/user-env-initialized
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/setup-user-env
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target
